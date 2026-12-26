@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>리움종합건설 · 상담 안내</title>
+  <meta name="description" content="건축 · 호텔 신축/리모델링 · 토목 상담. 전국 어디든 편하게 먼저 물어보세요." />
+  <meta property="og:title" content="리움종합건설 · 상담 안내" />
+  <meta property="og:description" content="건축 · 호텔 신축/리모델링 · 토목 상담. 전국 어디든 편하게 먼저 물어보세요." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #141517;
+      --bg-elev: #1B1D20;
+      --bg-hover: #22252A;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --text: #F4F5F6;
+      --muted: #A1A7B0;
+      --dim: #7C838E;
+      --green: #82C424;
+      --green-dark: #141517;
+      --green-soft: rgba(130, 196, 36, 0.14);
+      --maxw: 980px;
+      --radius: 12px;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(20, 21, 23, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 62px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 22px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-year {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      border-left: 1px solid var(--line-strong);
+      padding-left: 10px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .top-tel {
+      display: none;
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 10px 8px;
+      min-height: 44px;
+      align-items: center;
+    }
+
+    .top-tel:hover {
+      color: var(--text);
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--green);
+      background: var(--green-soft);
+      color: #C7EE8A;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-mini:active {
+      transform: scale(0.97);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-top {
+      max-width: 680px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(30px, 6vw, 48px);
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .hero h1 .dot {
+      color: var(--green);
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: clamp(15px, 2.2vw, 17px);
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 560px;
+    }
+
+    .hero-line {
+      width: 52px;
+      height: 2px;
+      background: var(--green);
+      margin: 28px 0 0;
+    }
+
+    /* 4 Consultation Tracks */
+    .tracks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .track-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .track-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--line-strong);
+    }
+
+    .track-card:active {
+      transform: scale(0.99);
+    }
+
+    .track-card.active {
+      border-color: var(--green);
+      background: linear-gradient(180deg, rgba(130, 196, 36, 0.09) 0%, var(--bg-elev) 100%);
+    }
+
+    .track-left {
+      min-width: 0;
+    }
+
+    .track-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .track-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 3px;
+    }
+
+    .track-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .track-arrow {
+      font-family: var(--mono);
+      font-size: 18px;
+      color: var(--dim);
+      flex-shrink: 0;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .track-card.active .track-arrow,
+    .track-card:hover .track-arrow {
+      color: var(--green);
+      transform: translateX(3px);
+    }
+
+    /* Section */
+    .section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Consultation Form */
+    .form-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .form-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 22px;
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #D4D8DE;
+      margin-bottom: 8px;
+    }
+
+    .label .opt {
+      font-weight: 400;
+      color: var(--dim);
+      margin-left: 6px;
+    }
+
+    .pill-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pill {
+      min-height: 44px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: #141619;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: #121316;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input::placeholder, .textarea::placeholder {
+      color: #6B7280;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--green);
+    }
+
+    .textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 10px;
+      background: var(--green);
+      color: var(--green-dark);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.94;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .form-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .form-error {
+      margin: 0 0 14px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    /* Confirmation Receipt */
+    .receipt {
+      margin-top: 16px;
+      border: 1px solid var(--green);
+      background: rgba(130, 196, 36, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+      display: none;
+    }
+
+    .receipt.show {
+      display: block;
+    }
+
+    .receipt h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: #D2F39B;
+    }
+
+    .receipt-body {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text);
+      white-space: pre-wrap;
+      line-height: 1.55;
+      font-family: var(--sans);
+      background: rgba(20, 21, 23, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .receipt-hint {
+      margin: -6px 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .receipt-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green);
+      color: #D2F39B;
+    }
+
+    /* Quick Contact Side */
+    .side-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .direct-card {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .direct-card h3 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .direct-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      min-height: 44px;
+    }
+
+    .direct-row:first-of-type {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .direct-k {
+      font-size: 13px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .direct-v {
+      font-size: 14.5px;
+      color: var(--text);
+      text-align: right;
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      word-break: break-all;
+    }
+
+    .direct-v.kr {
+      font-family: var(--sans);
+    }
+
+    .direct-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Saved inquiries list */
+    .saved-wrap {
+      margin-top: 6px;
+    }
+
+    .saved-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .saved-list {
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-list.open {
+      display: flex;
+    }
+
+    .saved-item {
+      border: 1px solid var(--line);
+      background: #181A1E;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .saved-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      align-items: center;
+    }
+
+    .saved-cat {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .saved-time {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+
+    .saved-del {
+      background: none;
+      border: none;
+      color: #9CA3AF;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 6px;
+      min-height: 30px;
+    }
+
+    .saved-del:hover {
+      color: #FCA5A5;
+    }
+
+    /* Facts & Records */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+    }
+
+    .fact {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .fact-k {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .fact-v {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .records {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .record-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .record-name {
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .record-tag {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Cleanup accordion */
+    .audit-box {
+      margin-top: 28px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .audit-title {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #D2F39B;
+    }
+
+    .audit-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 36px 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .footer-label {
+      color: var(--text);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .feedback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .prompt-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--bg-elev);
+    }
+
+    .prompt-link:hover {
+      border-color: var(--green);
+      color: #D2F39B;
+    }
+
+    /* Responsive Wide */
+    @media (min-width: 720px) {
+      .top-tel {
+        display: inline-flex;
+      }
+      .tracks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .pill-group {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .receipt-actions {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding: 72px 0 48px;
+      }
+      .form-shell {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        align-items: start;
+      }
+      .form-panel {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="리움종합건설 홈">
+        <img src="assets/logo_lium.png" alt="LIUM" />
+        <span class="brand-year">27 — NEW CHAPTER</span>
+      </a>
+      <div class="top-actions">
+        <a class="top-tel" href="tel:063-244-8200">063-244-8200</a>
+        <a class="btn-mini" href="#consult">상담 바로가기</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <h1>크고 작은 짓는 고민<br />편하게 먼저 물어보세요<span class="dot">.</span></h1>
+          <p class="hero-lead">
+            복잡한 소개는 덜어내고 바로 이야기 나눌 수 있게 열어 뒀습니다.
+            건축 · 호텔 신축/리모델링 · 토목 상담 무엇이든 남겨 주세요.
+          </p>
+          <div class="hero-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="tracks" role="list" aria-label="상담 분야 선택">
+          <button type="button" class="track-card active" data-cat="건축상담">
+            <div class="track-left">
+              <span class="track-num">01</span>
+              <p class="track-title">건축상담</p>
+              <p class="track-desc">신축 · 증축 · 리모델링 · 사옥·상가</p>
+            </div>
+            <span class="track-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="track-card" data-cat="호텔신축·리모델링 상담">
+            <div class="track-left">
+              <span class="track-num">02</span>
+              <p class="track-title">호텔신축 · 리모델링 상담</p>
+              <p class="track-desc">숙박시설 신축 · 리모델링 · 설계 검토 · 운영</p>
+            </div>
+            <span class="track-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="track-card" data-cat="토목상담">
+            <div class="track-left">
+              <span class="track-num">03</span>
+              <p class="track-title">토목상담</p>
+              <p class="track-desc">부지 조성 · 교량 보수보강 · 관급 공사</p>
+            </div>
+            <span class="track-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="track-card" data-cat="기타 문의">
+            <div class="track-left">
+              <span class="track-num">04</span>
+              <p class="track-title">기타 · 현장 문의</p>
+              <p class="track-desc">주택건설 · 시설물유지 · 협력·견적</p>
+            </div>
+            <span class="track-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="consult">
+      <div class="container">
+        <div class="section-head">
+          <h2>간단 상담 남기기</h2>
+          <p>항목 몇 개만 적으시면 담당자가 확인 후 연락드립니다.</p>
+        </div>
+
+        <div class="form-shell">
+          <div>
+            <form class="form-panel" id="consultForm" novalidate>
+              <div class="field">
+                <span class="label">상담 분야</span>
+                <div class="pill-group" role="radiogroup" aria-label="상담 분야">
+                  <button type="button" class="pill active" data-pill="건축상담">건축상담</button>
+                  <button type="button" class="pill" data-pill="호텔신축·리모델링 상담">호텔신축·리모델링</button>
+                  <button type="button" class="pill" data-pill="토목상담">토목상담</button>
+                  <button type="button" class="pill" data-pill="기타 문의">기타 문의</button>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label class="label" for="name">성함 또는 업체명</label>
+                  <input class="input" id="name" name="name" type="text" placeholder="예: 홍길동 / OO개발" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label class="label" for="phone">연락처</label>
+                  <input class="input" id="phone" name="phone" type="tel" placeholder="예: 010-1234-5678" autocomplete="tel" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="region">예정 지역<span class="opt">(선택 · 전국 어디든 가능)</span></label>
+                <input class="input" id="region" name="region" type="text" placeholder="전국 어디든 가능합니다 (예: 지역명만 간단히)" />
+              </div>
+
+              <div class="field">
+                <label class="label" for="message">간단한 내용</label>
+                <textarea class="textarea" id="message" name="message" placeholder="예: 대천 인근 숙박시설 신축 타당성과 예상 공사비 상담을 원합니다."></textarea>
+              </div>
+
+              <div class="form-error" id="formError"></div>
+
+              <button type="submit" class="submit-btn">상담 요청 남기기</button>
+              <p class="form-note">
+                아래 버튼을 누르면 문자(010-2420-8500)나 이메일(liumco@daum.net)로 바로 보내실 수 있게 내용이 정리됩니다.
+              </p>
+
+              <div class="receipt" id="receipt" role="status" aria-live="polite">
+                <h3>상담 내용이 정리되었습니다.</h3>
+                <div class="receipt-body" id="receiptText"></div>
+                <div class="receipt-actions">
+                  <a class="btn-outline" id="smsAction" href="sms:010-2420-8500">문자로 보내기</a>
+                  <a class="btn-outline" id="mailAction" href="mailto:liumco@daum.net">이메일로 보내기</a>
+                  <button type="button" class="btn-outline" id="copyBtn">내용 복사</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="side-box">
+            <div class="direct-card">
+              <h3>바로 연락하기</h3>
+              <div class="direct-row">
+                <span class="direct-k">대표전화</span>
+                <a class="direct-v" href="tel:063-244-8200">063-244-8200</a>
+              </div>
+              <div class="direct-row">
+                <span class="direct-k">회사폰</span>
+                <a class="direct-v" href="tel:010-2420-8500">010-2420-8500</a>
+              </div>
+              <div class="direct-row">
+                <span class="direct-k">상담시간</span>
+                <span class="direct-v kr">평일 09:00 – 18:00</span>
+              </div>
+              <div class="direct-row">
+                <span class="direct-k">이메일</span>
+                <a class="direct-v" href="mailto:liumco@daum.net">liumco@daum.net</a>
+              </div>
+              <div class="direct-row">
+                <span class="direct-k">카카오톡</span>
+                <span class="direct-v">@liumco</span>
+              </div>
+              <div class="direct-row">
+                <span class="direct-k">팩스</span>
+                <span class="direct-v">063-285-0400</span>
+              </div>
+              <div class="direct-cta-row">
+                <a class="btn-outline" href="tel:063-244-8200">전화 걸기</a>
+                <a class="btn-outline" href="sms:010-2420-8500">문자 보내기</a>
+              </div>
+            </div>
+
+            <div class="saved-wrap">
+              <button type="button" class="saved-toggle" id="savedToggle" aria-expanded="false">
+                <span>남긴 상담 메모 (<strong id="savedCount">0</strong>)</span>
+                <span id="savedArrow">열기</span>
+              </button>
+              <div class="saved-list" id="savedList"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>기본 정보</h2>
+          <p>꼭 필요한 등록 정보만 담백하게 정리했습니다.</p>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact">
+            <span class="fact-k">상호</span>
+            <span class="fact-v">리움종합건설주식회사<br /><span style="color:var(--muted);font-size:13px;">LIUM CONSTRUCTION CO., LTD.</span></span>
+          </div>
+          <div class="fact">
+            <span class="fact-k">업종 · 면허</span>
+            <span class="fact-v" style="display:flex;flex-direction:column;gap:4px;">
+              <span>토목건축공사업</span>
+              <span>주택건설업 <span style="color:var(--muted);white-space:nowrap;">(전북-주택2012-0018)</span></span>
+              <span>건축공사업 <span style="color:var(--muted);white-space:nowrap;">(제14-0415호)</span></span>
+              <span>토목공사업 <span style="color:var(--muted);white-space:nowrap;">(제14-0665호)</span></span>
+              <span>시설물유지관리업 <span style="color:var(--muted);white-space:nowrap;">(전북전주 2012-29-1)</span></span>
+            </span>
+          </div>
+          <div class="fact">
+            <span class="fact-k">국제인증</span>
+            <span class="fact-v">ISO 9001 · ISO 14001</span>
+          </div>
+          <div class="fact">
+            <span class="fact-k">사업 범위</span>
+            <span class="fact-v">건축공사 · 호텔 신축/리모델링/운영 · 토목공사<br />주택건설 · 일반 리모델링/증축</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="footer-label">전북 본사</span>
+          전북특별자치도 완주군 삼례읍 삼봉6로 11
+        </div>
+        <div>
+          <span class="footer-label">서울 지사</span>
+          서울특별시 종로구 종로 212 종로5가역 하이뷰 더 광장 16F
+        </div>
+      </div>
+
+      <div class="feedback-bar">
+        <span>© 2027 LIUM CONSTRUCTION CO., LTD.</span>
+        <span style="color:var(--dim);">대표전화 063-244-8200 · 회사폰 010-2420-8500</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var PREFIX = 'lium_consult_';
+      var selectedCat = '건축상담';
+
+      var trackCards = Array.prototype.slice.call(document.querySelectorAll('.track-card'));
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+      var form = document.getElementById('consultForm');
+      var nameInput = document.getElementById('name');
+      var phoneInput = document.getElementById('phone');
+      var regionInput = document.getElementById('region');
+      var messageInput = document.getElementById('message');
+      var formError = document.getElementById('formError');
+      var receipt = document.getElementById('receipt');
+      var receiptText = document.getElementById('receiptText');
+      var smsAction = document.getElementById('smsAction');
+      var mailAction = document.getElementById('mailAction');
+      var copyBtn = document.getElementById('copyBtn');
+      var savedToggle = document.getElementById('savedToggle');
+      var savedCount = document.getElementById('savedCount');
+      var savedArrow = document.getElementById('savedArrow');
+      var savedList = document.getElementById('savedList');
+
+      var placeholders = {
+        '건축상담': '예: 상가·사옥 신축이나 증축, 리모델링 예상 일정과 규모를 편하게 적어 주세요.',
+        '토목상담': '예: 부지 조성, 도로·교량 보수보강, 관급 공사 관련 문의를 적어 주세요.',
+        '호텔신축·리모델링 상담': '예: 예정 지역, 규모(객실 수), 신축·리모델링 여부를 간단히 적어 주세요.',
+        '기타 문의': '예: 주택건설, 시설물유지관리, 협력·견적 관련 내용을 적어 주세요.'
+      };
+
+      function syncCategory(cat, scrollToForm) {
+        selectedCat = cat;
+        trackCards.forEach(function (card) {
+          card.classList.toggle('active', card.getAttribute('data-cat') === cat);
+        });
+        pills.forEach(function (pill) {
+          var isMatch = pill.getAttribute('data-pill') === cat;
+          pill.classList.toggle('active', isMatch);
+          pill.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+        });
+        messageInput.placeholder = placeholders[cat] || placeholders['건축상담'];
+        if (scrollToForm) {
+          var section = document.getElementById('consult');
+          if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      trackCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          syncCategory(card.getAttribute('data-cat'), true);
+        });
+      });
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          syncCategory(pill.getAttribute('data-pill'), false);
+        });
+      });
+
+      function showError(msg) {
+        formError.textContent = msg;
+        formError.style.display = 'block';
+      }
+
+      function clearError() {
+        formError.textContent = '';
+        formError.style.display = 'none';
+      }
+
+      function formatNow() {
+        var d = new Date();
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function buildSummary(item) {
+        var lines = [
+          '[리움종합건설 2027 상담 요청]',
+          '분야: ' + item.category,
+          '성함/업체: ' + item.name,
+          '연락처: ' + item.phone
+        ];
+        if (item.region) lines.push('예정 지역: ' + item.region);
+        lines.push('내용: ' + item.message);
+        lines.push('접수시각: ' + item.createdAt);
+        return lines.join('\n');
+      }
+
+      function loadSaved() {
+        var items = [];
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf(PREFIX) === 0) {
+              var parsed = JSON.parse(localStorage.getItem(k));
+              if (parsed && parsed.id) items.push(parsed);
+            }
+          }
+        } catch (e) {}
+        items.sort(function (a, b) {
+          return (b.ts || 0) - (a.ts || 0);
+        });
+        return items;
+      }
+
+      function renderSaved() {
+        var items = loadSaved();
+        savedCount.textContent = String(items.length);
+        savedList.innerHTML = '';
+        if (items.length === 0) {
+          var empty = document.createElement('div');
+          empty.className = 'saved-item';
+          empty.style.color = '#7C838E';
+          empty.textContent = '아직 남긴 상담 메모가 없습니다.';
+          savedList.appendChild(empty);
+          return;
+        }
+        items.forEach(function (item) {
+          var card = document.createElement('div');
+          card.className = 'saved-item';
+
+          var top = document.createElement('div');
+          top.className = 'saved-item-top';
+
+          var left = document.createElement('span');
+          var catSpan = document.createElement('span');
+          catSpan.className = 'saved-cat';
+          catSpan.textContent = item.category;
+          left.appendChild(catSpan);
+          left.appendChild(document.createTextNode(' · ' + item.name));
+
+          var right = document.createElement('span');
+          right.style.display = 'inline-flex';
+          right.style.alignItems = 'center';
+          right.style.gap = '6px';
+
+          var t = document.createElement('span');
+          t.className = 'saved-time';
+          t.textContent = item.createdAt;
+
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'saved-del';
+          del.textContent = '삭제';
+          del.addEventListener('click', function () {
+            try {
+              localStorage.removeItem(PREFIX + item.id);
+            } catch (e) {}
+            renderSaved();
+          });
+
+          right.appendChild(t);
+          right.appendChild(del);
+          top.appendChild(left);
+          top.appendChild(right);
+
+          var body = document.createElement('div');
+          body.style.color = '#D1D5DB';
+          body.style.lineHeight = '1.5';
+          body.textContent = item.message + (item.region ? ' (' + item.region + ')' : '');
+
+          var meta = document.createElement('div');
+          meta.style.marginTop = '4px';
+          meta.style.fontFamily = 'var(--mono)';
+          meta.style.fontSize = '12px';
+          meta.style.color = '#9CA3AF';
+          meta.textContent = item.phone;
+
+          card.appendChild(top);
+          card.appendChild(body);
+          card.appendChild(meta);
+          savedList.appendChild(card);
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearError();
+
+        var name = nameInput.value.trim();
+        var phone = phoneInput.value.trim();
+        var region = regionInput.value.trim();
+        var message = messageInput.value.trim();
+
+        if (!name) {
+          showError('성함 또는 업체명을 입력해 주세요.');
+          nameInput.focus();
+          return;
+        }
+        if (!phone) {
+          showError('회신받을 연락처를 입력해 주세요.');
+          phoneInput.focus();
+          return;
+        }
+        if (!message) {
+          showError('간단한 상담 내용을 입력해 주세요.');
+          messageInput.focus();
+          return;
+        }
+
+        var id = String(Date.now());
+        var item = {
+          id: id,
+          ts: Date.now(),
+          category: selectedCat,
+          name: name,
+          phone: phone,
+          region: region,
+          message: message,
+          createdAt: formatNow()
+        };
+
+        try {
+          localStorage.setItem(PREFIX + id, JSON.stringify(item));
+        } catch (err) {}
+
+        var summary = buildSummary(item);
+        receiptText.textContent = summary;
+        var subject = encodeURIComponent('[리움 상담] ' + item.category + ' · ' + item.name);
+        var encBody = encodeURIComponent(summary);
+        if (smsAction) smsAction.setAttribute('href', 'sms:010-2420-8500?body=' + encBody);
+        if (mailAction) mailAction.setAttribute('href', 'mailto:liumco@daum.net?subject=' + subject + '&body=' + encBody);
+        receipt.classList.add('show');
+
+        nameInput.value = '';
+        phoneInput.value = '';
+        regionInput.value = '';
+        messageInput.value = '';
+
+        renderSaved();
+        savedList.classList.add('open');
+        savedToggle.setAttribute('aria-expanded', 'true');
+        savedArrow.textContent = '닫기';
+        receipt.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var text = receiptText.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = '복사 완료';
+              setTimeout(function () { copyBtn.textContent = '내용 복사'; }, 1600);
+            }).catch(function () { fallbackCopy(text); });
+          } else {
+            fallbackCopy(text);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          if (copyBtn) {
+            copyBtn.textContent = '복사 완료';
+            setTimeout(function () { copyBtn.textContent = '내용 복사'; }, 1600);
+          }
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      savedToggle.addEventListener('click', function () {
+        var open = savedList.classList.toggle('open');
+        savedToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        savedArrow.textContent = open ? '닫기' : '열기';
+      });
+
+      renderSaved();
+    })();
+  </script>
+</body>
+</html>
